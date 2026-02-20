@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* KodNest Premium Design System */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Input Styling */
+input::placeholder, textarea::placeholder {
+  color: #737373;
+}
+
+/* Selection */
+::selection {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    margin: 0.5in;
+    size: auto;
+  }
+  
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+  
+  /* Hide navigation and UI elements */
+  nav,
+  .no-print,
+  button,
+  .template-tabs,
+  .export-buttons,
+  .validation-warning {
+    display: none !important;
+  }
+  
+  /* Ensure resume takes full width */
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* Resume container styling */
+  .resume-print-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  
+  /* Prevent page breaks inside sections */
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  /* Prevent orphans in descriptions */
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  
+  /* Keep headers with content */
+  h1, h2, h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  
+  /* Ensure consistent spacing */
+  .print-spacing {
+    margin-bottom: 12pt !important;
+  }
 }

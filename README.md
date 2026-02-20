@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Resume Builder
+
+A premium resume builder application with ATS scoring, template switching, and PDF export capabilities.
+
+## Features
+
+- **Structured Resume Builder** - Fill in your information across multiple sections
+- **ATS Scoring** - Get real-time feedback on your resume quality (0-100 score)
+- **Template Switching** - Choose from Classic, Modern, and Minimal layouts
+- **Color Themes** - Customize with 5 accent colors (Teal, Navy, Burgundy, Forest, Charcoal)
+- **PDF Export** - Print-ready resumes with clean formatting
+- **Plain-text Copy** - Easy pasting to job sites
+- **Auto-save** - All data persists to localStorage
+- **Mobile Responsive** - Works on all devices
+
+## Pages
+
+| Route | Description |
+|-------|-------------|
+| `/` | Home page |
+| `/builder` | Resume builder with form sections |
+| `/preview` | Resume preview with export options |
+| `/proof` | Standalone proof page |
+| `/rb/01-problem` - `/rb/08-ship` | Build track steps |
+| `/rb/proof` | Final submission proof page |
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- Turbopack
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Mohammedzufar/AI-Resume-Builder.git
+cd AI-Resume-Builder
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+### Build for Production
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Start Production Server
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm start
+```
 
-## Deploy on Vercel
+## How to Use
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Go to `/builder`** to create your resume
+2. **Fill in your information:**
+   - Personal Info (name, email, phone, location)
+   - Professional Summary
+   - Education
+   - Work Experience
+   - Projects (with tech stack)
+   - Skills (Technical, Soft, Tools)
+   - Links (GitHub, LinkedIn)
+3. **Choose Template** - Classic, Modern, or Minimal
+4. **Pick Color Theme** - Teal, Navy, Burgundy, Forest, or Charcoal
+5. **Preview & Export** - Download PDF or copy as text
+6. **All data saves automatically** to your browser
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+### Vercel (Recommended)
+
+```bash
+npm install -g vercel
+vercel login
+vercel --prod
+```
+
+### Netlify
+
+```bash
+npm install -g netlify-cli
+netlify login
+netlify deploy --prod
+```
+
+Or drag & drop the project folder to [app.netlify.com/drop](https://app.netlify.com/drop)
+
+## Project Structure
+
+```
+kodnest-premium/
+├── src/
+│   ├── app/              # Next.js app router pages
+│   ├── components/       # React components
+│   ├── lib/             # Utilities and helpers
+│   └── types/           # TypeScript types
+├── public/              # Static assets
+├── package.json
+└── README.md
+```
+
+## License
+
+MIT
